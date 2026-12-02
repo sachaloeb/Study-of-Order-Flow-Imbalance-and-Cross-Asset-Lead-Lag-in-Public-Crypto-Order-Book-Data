@@ -1,0 +1,42 @@
+status: "draft (frozen only by git tag prereg-v1)"
+
+leader: BTCUSDT
+lagger: ETHUSDT
+
+horizons_s: [1, 5, 10, 30]
+feature_grid_ms: 100
+ofi_windows_s: [0.1, 1, 5]
+leader_lags_s:
+  start: 0
+  stop: 2
+hy_lag_grid_ms:
+  start: -2000
+  stop: 2000
+  step: 10
+
+walk_forward:
+  train_days: 6
+  purge: "horizon + latency"
+
+own_asset_corr_threshold: 0.03
+hy_sign_stability_min_fraction: 0.75
+max_quote_gap_s_exclusion: 60
+alpha: 0.05
+seed: 42
+
+splits:
+  development:
+    start: "2023-01-01"
+    end: "2026-06-01"
+    freq: first_of_month
+    # 42 days: 2023-01 through 2026-06 inclusive
+  holdout_A:  # OPEN: see docs/DECISIONS.md D-001
+    start: "2026-07-01"
+    end: "2026-11-01"
+    freq: first_of_month
+    # 5 days: 2026-07 through 2026-11 inclusive
+  holdout_B:
+    dates:
+      - "2026-12-01"
+      - "2027-01-01"
+      - "2027-02-01"

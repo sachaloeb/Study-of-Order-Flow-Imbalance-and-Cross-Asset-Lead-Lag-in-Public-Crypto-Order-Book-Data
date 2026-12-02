@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Data files (raw data never committed; Tardis redistribution terms unreviewed)
+data/raw/
+data/interim/
+data/processed/
+*.csv
+*.csv.gz
+*.parquet
+.idea/
+.DS_Store
+Who Leads, and Is It Tradeable_ A Pre-Registered Study of Order-Flow Imbalance and Cross-Asset Lead-Lag in Crypto Order Books.md

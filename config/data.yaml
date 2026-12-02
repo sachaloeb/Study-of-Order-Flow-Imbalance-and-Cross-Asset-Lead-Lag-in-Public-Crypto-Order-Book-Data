@@ -1,0 +1,11 @@
+exchange: binance-futures
+symbols:
+  - BTCUSDT
+  - ETHUSDT
+data_types:
+  - quotes
+  - trades
+pilot_date: "2026-11-01"
+base_url: https://datasets.tardis.dev/v1
+raw_dir: data/raw
+manifest_path: data/manifests/raw_manifest.json

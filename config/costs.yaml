@@ -1,0 +1,9 @@
+taker_fee_bps: 5.0
+source: "secondary (feeflux.com, read 2026-11-11)"
+verified_on_binance: false
+
+bnb_discount_fee_bps: 4.5
+
+latencies_ms: [0, 50, 100, 250]
+
+cross_spread_at_decision: true

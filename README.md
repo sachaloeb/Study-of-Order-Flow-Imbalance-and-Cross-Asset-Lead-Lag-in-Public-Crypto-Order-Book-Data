@@ -43,7 +43,3 @@ docs/               Decision log
 ## Data policy
 
 Raw data files and derived row-level data are excluded from version control via `.gitignore`. Data is sourced from Tardis.dev free first-of-month files. Redistribution terms have not been reviewed; raw files must not be committed or shared. Only derived summary statistics and figures are committed.
-
-## AI assistance
-
-TODO(owner): decide disclosure policy

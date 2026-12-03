@@ -217,6 +217,22 @@ def verify_file(
     return checks
 
 
+HASH_ONLY_ROLES = {"holdout_A_hash_only"}
+
+
+def verify_hash_only(file_path: Path, *, manifest_sha256: str) -> dict[str, Any]:
+    """For hash-only roles: re-hash and compare. Never parse contents."""
+    checks: dict[str, Any] = {"passed": True, "fails": [], "reports": {}}
+    on_disk_sha = _hash_file(file_path)
+    if on_disk_sha != manifest_sha256:
+        checks["fails"].append(
+            f"SHA-256 mismatch: manifest={manifest_sha256[:12]}... "
+            f"disk={on_disk_sha[:12]}..."
+        )
+        checks["passed"] = False
+    return checks
+
+
 def verify_all(cfg: DataConfig) -> bool:
     """Verify all files in the manifest. Returns True if all pass."""
     manifest_path = REPO_ROOT / cfg.manifest_path
@@ -230,15 +246,22 @@ def verify_all(cfg: DataConfig) -> bool:
             all_passed = False
             continue
 
-        logger.info("Verifying %s ...", rel_path)
-        checks = verify_file(
-            file_path,
-            expected_exchange=entry["exchange"],
-            expected_symbol=entry["symbol"],
-            data_type=entry["data_type"],
-            date=entry["date"],
-            manifest_sha256=entry.get("sha256"),
-        )
+        role = entry.get("role", "pilot")
+        logger.info("Verifying %s (role=%s) ...", rel_path, role)
+
+        if role in HASH_ONLY_ROLES:
+            checks = verify_hash_only(
+                file_path, manifest_sha256=entry["sha256"],
+            )
+        else:
+            checks = verify_file(
+                file_path,
+                expected_exchange=entry["exchange"],
+                expected_symbol=entry["symbol"],
+                data_type=entry["data_type"],
+                date=entry["date"],
+                manifest_sha256=entry.get("sha256"),
+            )
 
         # Update manifest with checks
         entry["checks"] = checks
@@ -248,6 +271,8 @@ def verify_all(cfg: DataConfig) -> bool:
             for fail in checks["fails"]:
                 logger.error("FAIL [%s]: %s", rel_path, fail)
             all_passed = False
+        elif role in HASH_ONLY_ROLES:
+            logger.info("  OK: hash verified (contents not parsed)")
         else:
             r = checks["reports"]
             logger.info(

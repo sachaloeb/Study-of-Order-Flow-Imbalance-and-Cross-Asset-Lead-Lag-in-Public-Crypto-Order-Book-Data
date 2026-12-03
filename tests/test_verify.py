@@ -5,7 +5,7 @@ from __future__ import annotations
 import gzip
 from pathlib import Path
 
-from ofi_leadlag.verify import verify_file
+from ofi_leadlag.verify import verify_file, verify_hash_only
 
 # 2026-11-01 00:00:00 UTC in microseconds
 DAY_START_US = 1_793_491_200_000_000
@@ -172,3 +172,42 @@ class TestVerifyReports:
         assert nans.get("ask_amount", 0) >= 1
         assert nans.get("bid_price", 0) >= 1
         assert nans.get("bid_amount", 0) >= 1
+
+
+# ---------------------------------------------------------------------------
+# Hash-only role tests
+# ---------------------------------------------------------------------------
+
+class TestVerifyHashOnly:
+    def test_hash_only_passes_with_correct_hash(self, tmp_path: Path) -> None:
+        """A file with correct hash passes, even if contents are garbage."""
+        p = tmp_path / "garbage.csv.gz"
+        p.write_bytes(b"this is not valid csv or gzip at all")
+        import hashlib
+        sha = hashlib.sha256(p.read_bytes()).hexdigest()
+        checks = verify_hash_only(p, manifest_sha256=sha)
+        assert checks["passed"]
+        assert checks["reports"] == {}  # no parsing happened
+
+    def test_hash_only_fails_with_wrong_hash(self, tmp_path: Path) -> None:
+        p = tmp_path / "garbage.csv.gz"
+        p.write_bytes(b"some data")
+        checks = verify_hash_only(p, manifest_sha256="0" * 64)
+        assert not checks["passed"]
+        assert any("SHA-256" in f for f in checks["fails"])
+
+    def test_verify_file_with_different_date(self, tmp_path: Path) -> None:
+        """verify_file derives UTC day window from the entry's own date."""
+        # 2026-06-01 00:00:00 UTC = 1780272000 seconds
+        ts_june = 1_780_272_000_000_000 + HOUR_US
+        p = tmp_path / "june.csv.gz"
+        _write_gz_csv(p, (
+            "exchange,symbol,timestamp,local_timestamp,id,side,price,amount\n"
+            f"binance-futures,BTCUSDT,{ts_june},{ts_june},1,buy,50000,0.1\n"
+        ))
+        checks = verify_file(
+            p, expected_exchange="binance-futures", expected_symbol="BTCUSDT",
+            data_type="trades", date="2026-06-01",
+        )
+        assert checks["passed"]
+        assert checks["reports"]["row_count"] == 1

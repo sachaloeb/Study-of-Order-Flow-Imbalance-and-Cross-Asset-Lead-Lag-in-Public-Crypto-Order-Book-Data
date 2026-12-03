@@ -63,7 +63,7 @@ class DataConfig:
         cfg.validate()
         return cfg
 
-    def validate(self) -> None:
+    def validate(self, study_cfg: StudyConfig | None = None) -> None:
         _parse_date(self.pilot_date)
         for s in self.symbols:
             if s != s.upper():
@@ -71,6 +71,12 @@ class DataConfig:
         for dt in self.data_types:
             if dt not in ALLOWED_DATA_TYPES:
                 raise ValueError(f"Unknown data_type: {dt}")
+        if study_cfg is not None:
+            pilot = _parse_date(self.pilot_date)
+            if pilot not in study_cfg.splits.development:
+                raise ValueError(
+                    f"pilot_date {self.pilot_date} is not in the development split"
+                )
 
 
 # ---------------------------------------------------------------------------

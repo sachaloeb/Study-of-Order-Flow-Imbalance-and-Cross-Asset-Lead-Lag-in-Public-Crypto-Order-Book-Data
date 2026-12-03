@@ -16,7 +16,7 @@ class TestDataConfig:
         assert cfg.exchange == "binance-futures"
         assert cfg.symbols == ["BTCUSDT", "ETHUSDT"]
         assert cfg.data_types == ["quotes", "trades"]
-        assert cfg.pilot_date == "2026-11-01"
+        assert cfg.pilot_date == "2026-06-01"
 
     def test_invalid_symbol(self, tmp_path: Path) -> None:
         p = tmp_path / "data.yaml"
@@ -45,6 +45,29 @@ class TestDataConfig:
         """))
         with pytest.raises(ValueError, match="Unknown data_type"):
             DataConfig.load(p)
+
+
+    def test_pilot_date_in_development(self) -> None:
+        """pilot_date must be in the development split."""
+        cfg = DataConfig.load()
+        study = StudyConfig.load()
+        cfg.validate(study_cfg=study)  # should not raise
+
+    def test_pilot_date_not_in_development_raises(self, tmp_path: Path) -> None:
+        p = tmp_path / "data.yaml"
+        p.write_text(textwrap.dedent("""\
+            exchange: binance-futures
+            symbols: [BTCUSDT]
+            data_types: [trades]
+            pilot_date: "2026-11-01"
+            base_url: http://localhost
+            raw_dir: data/raw
+            manifest_path: data/manifests/raw_manifest.json
+        """))
+        cfg = DataConfig.load(p)
+        study = StudyConfig.load()
+        with pytest.raises(ValueError, match="not in the development split"):
+            cfg.validate(study_cfg=study)
 
 
 class TestStudyConfig:

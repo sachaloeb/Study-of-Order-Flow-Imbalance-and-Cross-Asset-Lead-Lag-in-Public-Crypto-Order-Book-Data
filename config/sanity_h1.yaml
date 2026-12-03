@@ -1,0 +1,8 @@
+# Exploratory sanity-check config for the H1 contemporaneous OFI figure.
+# NOT part of the pre-registered study parameters.
+
+interval_s: 1
+train_cutoff_utc: "12:00:00"  # train = intervals starting before this; test = rest
+n_bins: 40  # equal-count quantile bins on OFI (excluding OFI==0 bin)
+ci_z: 1.96  # z for error bars (95%)
+figure_dpi: 200

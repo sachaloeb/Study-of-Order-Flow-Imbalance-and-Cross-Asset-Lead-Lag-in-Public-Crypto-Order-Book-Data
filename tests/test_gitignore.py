@@ -11,6 +11,7 @@ REQUIRED_PATTERNS = [
     "*.csv",
     "*.csv.gz",
     "*.parquet",
+    "*.npz",
 ]
 
 ALLOWED_DATA_DIRS = {"data/raw", "data/interim", "data/processed"}
@@ -24,7 +25,7 @@ def test_gitignore_contains_patterns() -> None:
 
 
 def test_no_data_files_outside_allowed_dirs() -> None:
-    """No *.csv, *.csv.gz, *.parquet outside data/raw, data/interim, data/processed."""
+    """No *.csv, *.csv.gz, *.parquet, *.npz outside allowed dirs."""
     violations: list[str] = []
 
     for path in REPO_ROOT.rglob("*"):
@@ -43,7 +44,7 @@ def test_no_data_files_outside_allowed_dirs() -> None:
         is_data_file = False
         if name.endswith(".csv.gz"):
             is_data_file = True
-        elif path.suffix in {".csv", ".parquet"}:
+        elif path.suffix in {".csv", ".parquet", ".npz"}:
             is_data_file = True
 
         if is_data_file:

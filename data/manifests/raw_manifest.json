@@ -1,15 +1,15 @@
 {
   "files": {
-    "data/raw/binance-futures_quotes_2026-11-01_BTCUSDT.csv.gz": {
-      "bytes": 17613470,
+    "data/raw/binance-futures_quotes_2026-06-01_BTCUSDT.csv.gz": {
+      "bytes": 24494899,
       "checks": {
         "fails": [],
         "passed": true,
         "reports": {
           "crossed_locked_quotes": 0,
-          "first_local_timestamp": 1793491200019430,
-          "last_local_timestamp": 1793577599976377,
-          "max_gap_s": 1.61193,
+          "first_local_timestamp": 1780272001226074,
+          "last_local_timestamp": 1780358399897984,
+          "max_gap_s": 5.850044,
           "nan_counts": {
             "ask_amount": 0,
             "ask_price": 0,
@@ -22,9 +22,64 @@
           },
           "non_positive_amounts": 0,
           "non_positive_prices": 0,
-          "row_count": 1439837,
+          "row_count": 1856790,
           "ts_decrease_count": 0
         }
+      },
+      "data_type": "quotes",
+      "date": "2026-06-01",
+      "downloaded_at_utc": "2026-12-02T17:19:18.428023+00:00",
+      "exchange": "binance-futures",
+      "md5_computed": "d83a1709378a77f428aacab03bebb1f6",
+      "md5_header": "d83a1709378a77f428aacab03bebb1f6",
+      "role": "pilot",
+      "sha256": "9e54a9d422d0861b383d525fe97c84267f1eec5fc8ad1320e95761582ae16891",
+      "symbol": "BTCUSDT",
+      "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2026/06/01/BTCUSDT.csv.gz"
+    },
+    "data/raw/binance-futures_quotes_2026-06-01_ETHUSDT.csv.gz": {
+      "bytes": 28292271,
+      "checks": {
+        "fails": [],
+        "passed": true,
+        "reports": {
+          "crossed_locked_quotes": 0,
+          "first_local_timestamp": 1780272002099865,
+          "last_local_timestamp": 1780358399994936,
+          "max_gap_s": 7.295185,
+          "nan_counts": {
+            "ask_amount": 0,
+            "ask_price": 0,
+            "bid_amount": 0,
+            "bid_price": 0,
+            "exchange": 0,
+            "local_timestamp": 0,
+            "symbol": 0,
+            "timestamp": 0
+          },
+          "non_positive_amounts": 0,
+          "non_positive_prices": 0,
+          "row_count": 1950379,
+          "ts_decrease_count": 0
+        }
+      },
+      "data_type": "quotes",
+      "date": "2026-06-01",
+      "downloaded_at_utc": "2026-12-02T17:20:06.126060+00:00",
+      "exchange": "binance-futures",
+      "md5_computed": "a63ef25371c5b895874fc7e23d63e91b",
+      "md5_header": "a63ef25371c5b895874fc7e23d63e91b",
+      "role": "pilot",
+      "sha256": "342a0ee1c2b1dababab1c614e1f0ea1ee4b1c61dfa9a9e5a8a388d6810b45c37",
+      "symbol": "ETHUSDT",
+      "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2026/06/01/ETHUSDT.csv.gz"
+    },
+    "data/raw/binance-futures_quotes_2026-11-01_BTCUSDT.csv.gz": {
+      "bytes": 17613470,
+      "checks": {
+        "fails": [],
+        "passed": true,
+        "reports": {}
       },
       "data_type": "quotes",
       "date": "2026-11-01",
@@ -32,7 +87,7 @@
       "exchange": "binance-futures",
       "md5_computed": "38edc1458f14584f3a2cd023092c9942",
       "md5_header": "38edc1458f14584f3a2cd023092c9942",
-      "role": "pilot",
+      "role": "holdout_A_hash_only",
       "sha256": "d06e2c9e412b2de4b38c1880a515a7cf85a9aea4c02966fa5f900762e155788b",
       "symbol": "BTCUSDT",
       "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2026/11/01/BTCUSDT.csv.gz"
@@ -42,26 +97,7 @@
       "checks": {
         "fails": [],
         "passed": true,
-        "reports": {
-          "crossed_locked_quotes": 0,
-          "first_local_timestamp": 1793491200032107,
-          "last_local_timestamp": 1793577599702698,
-          "max_gap_s": 1.026573,
-          "nan_counts": {
-            "ask_amount": 0,
-            "ask_price": 0,
-            "bid_amount": 0,
-            "bid_price": 0,
-            "exchange": 0,
-            "local_timestamp": 0,
-            "symbol": 0,
-            "timestamp": 0
-          },
-          "non_positive_amounts": 0,
-          "non_positive_prices": 0,
-          "row_count": 1542508,
-          "ts_decrease_count": 0
-        }
+        "reports": {}
       },
       "data_type": "quotes",
       "date": "2026-11-01",
@@ -69,21 +105,21 @@
       "exchange": "binance-futures",
       "md5_computed": "8623fe26e7befde8082ec237a9c33338",
       "md5_header": "8623fe26e7befde8082ec237a9c33338",
-      "role": "pilot",
+      "role": "holdout_A_hash_only",
       "sha256": "798bbed224a71fef1e4ece89d2c5255d6cd0526efd43c01d1f55b3b4a26cec7b",
       "symbol": "ETHUSDT",
       "url": "https://datasets.tardis.dev/v1/binance-futures/quotes/2026/11/01/ETHUSDT.csv.gz"
     },
-    "data/raw/binance-futures_trades_2026-11-01_BTCUSDT.csv.gz": {
-      "bytes": 9541742,
+    "data/raw/binance-futures_trades_2026-06-01_BTCUSDT.csv.gz": {
+      "bytes": 34960370,
       "checks": {
         "fails": [],
         "passed": true,
         "reports": {
           "crossed_locked_quotes": 0,
-          "first_local_timestamp": 1793491200019430,
-          "last_local_timestamp": 1793577599972800,
-          "max_gap_s": 10.679467,
+          "first_local_timestamp": 1780272000095720,
+          "last_local_timestamp": 1780358399296697,
+          "max_gap_s": 6.23387,
           "nan_counts": {
             "amount": 0,
             "exchange": 0,
@@ -96,9 +132,64 @@
           },
           "non_positive_amounts": 0,
           "non_positive_prices": 0,
-          "row_count": 1190743,
+          "row_count": 4445372,
           "ts_decrease_count": 0
         }
+      },
+      "data_type": "trades",
+      "date": "2026-06-01",
+      "downloaded_at_utc": "2026-12-02T17:19:45.594845+00:00",
+      "exchange": "binance-futures",
+      "md5_computed": "236fc1103c0bb490d09cd6a8f5cb499d",
+      "md5_header": "236fc1103c0bb490d09cd6a8f5cb499d",
+      "role": "pilot",
+      "sha256": "f1f695bf6ef198f209a115250d1b99194bb21dfa4693cab2dcb4a10a969be53e",
+      "symbol": "BTCUSDT",
+      "url": "https://datasets.tardis.dev/v1/binance-futures/trades/2026/06/01/BTCUSDT.csv.gz"
+    },
+    "data/raw/binance-futures_trades_2026-06-01_ETHUSDT.csv.gz": {
+      "bytes": 44460412,
+      "checks": {
+        "fails": [],
+        "passed": true,
+        "reports": {
+          "crossed_locked_quotes": 0,
+          "first_local_timestamp": 1780272000070391,
+          "last_local_timestamp": 1780358399505867,
+          "max_gap_s": 4.884749,
+          "nan_counts": {
+            "amount": 0,
+            "exchange": 0,
+            "id": 0,
+            "local_timestamp": 0,
+            "price": 0,
+            "side": 0,
+            "symbol": 0,
+            "timestamp": 0
+          },
+          "non_positive_amounts": 0,
+          "non_positive_prices": 0,
+          "row_count": 5556684,
+          "ts_decrease_count": 0
+        }
+      },
+      "data_type": "trades",
+      "date": "2026-06-01",
+      "downloaded_at_utc": "2026-12-02T17:20:38.732912+00:00",
+      "exchange": "binance-futures",
+      "md5_computed": "536bacd8d8f3562830aca4a690090f3e",
+      "md5_header": "536bacd8d8f3562830aca4a690090f3e",
+      "role": "pilot",
+      "sha256": "f8d9b06fa4339e86ac8d56b7a0e173217040e4af8437aec0fb842a6971755999",
+      "symbol": "ETHUSDT",
+      "url": "https://datasets.tardis.dev/v1/binance-futures/trades/2026/06/01/ETHUSDT.csv.gz"
+    },
+    "data/raw/binance-futures_trades_2026-11-01_BTCUSDT.csv.gz": {
+      "bytes": 9541742,
+      "checks": {
+        "fails": [],
+        "passed": true,
+        "reports": {}
       },
       "data_type": "trades",
       "date": "2026-11-01",
@@ -106,7 +197,7 @@
       "exchange": "binance-futures",
       "md5_computed": "077e07fb5d30d42cafeb1ad0c1148387",
       "md5_header": "077e07fb5d30d42cafeb1ad0c1148387",
-      "role": "pilot",
+      "role": "holdout_A_hash_only",
       "sha256": "635a750afca5659cf7848487a1a8105e9dd8a38ce57254689b77ee7ec596efc4",
       "symbol": "BTCUSDT",
       "url": "https://datasets.tardis.dev/v1/binance-futures/trades/2026/11/01/BTCUSDT.csv.gz"
@@ -116,26 +207,7 @@
       "checks": {
         "fails": [],
         "passed": true,
-        "reports": {
-          "crossed_locked_quotes": 0,
-          "first_local_timestamp": 1793491200018257,
-          "last_local_timestamp": 1793577599498446,
-          "max_gap_s": 7.902515,
-          "nan_counts": {
-            "amount": 0,
-            "exchange": 0,
-            "id": 0,
-            "local_timestamp": 0,
-            "price": 0,
-            "side": 0,
-            "symbol": 0,
-            "timestamp": 0
-          },
-          "non_positive_amounts": 0,
-          "non_positive_prices": 0,
-          "row_count": 1580258,
-          "ts_decrease_count": 0
-        }
+        "reports": {}
       },
       "data_type": "trades",
       "date": "2026-11-01",
@@ -143,7 +215,7 @@
       "exchange": "binance-futures",
       "md5_computed": "3616517894fcfab1686d01faaee6fb4c",
       "md5_header": "3616517894fcfab1686d01faaee6fb4c",
-      "role": "pilot",
+      "role": "holdout_A_hash_only",
       "sha256": "4379645aa8e5c0172a284e3d138629bcb1348296b10bf794f1fb9ff98a5627bb",
       "symbol": "ETHUSDT",
       "url": "https://datasets.tardis.dev/v1/binance-futures/trades/2026/11/01/ETHUSDT.csv.gz"

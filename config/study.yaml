@@ -30,7 +30,7 @@ splits:
     end: "2026-06-01"
     freq: first_of_month
     # 42 days: 2023-01 through 2026-06 inclusive
-  holdout_A:  # OPEN: see docs/DECISIONS.md D-001
+  holdout_A:  # D-001 RESOLVED: 2026-11-01 stays in holdout, hash-only
     start: "2026-07-01"
     end: "2026-11-01"
     freq: first_of_month

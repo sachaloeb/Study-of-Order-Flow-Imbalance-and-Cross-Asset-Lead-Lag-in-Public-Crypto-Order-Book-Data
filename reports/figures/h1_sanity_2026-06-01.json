@@ -1,0 +1,62 @@
+{
+  "config_sha256": {
+    "data.yaml": "04076914a5f0b17c0247b0631a2ca69d5bfad7ed693d140818d11e950504cccf",
+    "sanity_h1.yaml": "e44312643820656cd93e77e114d8b10549a3f222958983431f5278d09f495934",
+    "study.yaml": "6278cba705566e5f4d5ba8f2d58e2b54f959e959f4d8d7c6c61964fba8d8310d"
+  },
+  "date": "2026-06-01",
+  "elapsed_s": 12.93,
+  "instruments": {
+    "BTCUSDT": {
+      "corr_test": 0.7157932495530678,
+      "diagnostics": {
+        "dropped_leading_intervals": 2,
+        "empty_intervals": 37,
+        "n_intervals": 86398,
+        "size_only_updates": 1788821,
+        "total_rows": 1856790,
+        "total_skipped_events": 0
+      },
+      "file_sha256": "9e54a9d422d0861b383d525fe97c84267f1eec5fc8ad1320e95761582ae16891",
+      "intercept": -0.03781856676375238,
+      "n_test": 43200,
+      "n_train": 43198,
+      "r2_test_vs_mean": 0.5108772487368696,
+      "r2_test_vs_zero": 0.5108864809427882,
+      "r2_train": 0.589995952881536,
+      "robustness_swap_r2_vs_zero": 0.5881013334278234,
+      "sanity_pass": true,
+      "slope": 0.10299253101951615
+    },
+    "ETHUSDT": {
+      "corr_test": 0.7439212378414889,
+      "diagnostics": {
+        "dropped_leading_intervals": 3,
+        "empty_intervals": 15,
+        "n_intervals": 86397,
+        "size_only_updates": 1865174,
+        "total_rows": 1950379,
+        "total_skipped_events": 0
+      },
+      "file_sha256": "342a0ee1c2b1dababab1c614e1f0ea1ee4b1c61dfa9a9e5a8a388d6810b45c37",
+      "intercept": -0.001635925265512108,
+      "n_test": 43200,
+      "n_train": 43197,
+      "r2_test_vs_mean": 0.5531002330312738,
+      "r2_test_vs_zero": 0.5531045249541751,
+      "r2_train": 0.6520865392343846,
+      "robustness_swap_r2_vs_zero": 0.6516172623045136,
+      "sanity_pass": true,
+      "slope": 0.00013585065290334675
+    }
+  },
+  "interval_s": 1,
+  "n_bins": 40,
+  "package_versions": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "run_utc": "2026-12-02T17:37:52.258277+00:00",
+  "train_cutoff_utc": "12:00:00"
+}

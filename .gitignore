@@ -229,6 +229,7 @@ data/processed/
 *.csv
 *.csv.gz
 *.parquet
+*.npz
 .idea/
 .DS_Store
 Who Leads, and Is It Tradeable_ A Pre-Registered Study of Order-Flow Imbalance and Cross-Asset Lead-Lag in Crypto Order Books.md
